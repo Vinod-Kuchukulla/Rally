@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rally • Indoor games</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<header class="wrap row">
+  <a href="#top" class="logo"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M0 35 15 5h10L10 35zm15 0L30 5h10L25 35z"/></svg> Rally</a>
+  <nav class="row">
+    <a href="#list" onclick="clearAll()">Explore</a>
+    <button onclick="savedView()">Saved <span id="count"></span></button>
+  </nav>
+  <button class="history" onclick="historyView()"><i data-icon="calendar"></i>My bookings</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="intro">
+      <div class="eyebrow">BENGALURU • INDOOR SPORTS</div>
+      <h1>GAME <em>ON.</em></h1>
+      <p>Pick a game, grab a slot and bring your crew.</p>
+    </div>
+  </section>
+  <form class="finder row" id="finder">
+    <label><i data-icon="game"></i><span>Game<select id="where"></select></span></label>
+    <label><i data-icon="calendar"></i><span>Play date<input type="date" id="start" required></span></label>
+    <label><i data-icon="clock"></i><span>Start time <select id="end"></select></span></label>
+    <label><i data-icon="user"></i><span>Players<select id="people"></select></span></label>
+    <button class="primary" type="submit"><i data-icon="search"></i>Search</button>
+  </form>
+  <section class="wrap" id="list">
+    <div class="between row">
+      <h2 id="heading">Explore games</h2>
+      <label class="sort"><i data-icon="sort"></i><select id="sort" aria-label="Sort results">
+        <option value="featured">Featured</option>
+        <option value="low">Lowest price</option>
+        <option value="high">Highest price</option>
+      </select></label>
+    </div>
+    <div id="filters" class="row"></div>
+    <div id="grid" aria-live="polite"></div>
+  </section>
+</main>
+<footer class="wrap row between">Rally · Fictional listings and demo bookings<a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="title"></dialog>
+<script src="script.js"></script>
+</body>
+</html>
